@@ -3,7 +3,8 @@ import os
 import pandas as pd
 from gliner2 import AutoExtractor
 import xml.etree.ElementTree as ET
-path = "S:/CEM/CORPUS-CEM-TXM"
+from xml.sax.saxutils import escape
+path = "E:/CEM/CORPUS-CEM-TXM"
 ## modèle : python -m pip install "gliner2[local]"
 model = AutoExtractor.from_pretrained("fastino/gliner2.5-multi-v1")
 print(os.getcwd())
@@ -44,9 +45,6 @@ for doc in os.listdir(path):
             "métier": "Noms de professions, métiers, fonctions et postes professionnels. Exclure les diplômes et les niveaux d'études.",
             "âge": "Âge d'une personne exprimé en chiffres ou en lettres. Exclure les durées et périodes chronologiques",
             "date": "Dates calendaires, années et périodes temporelles explicites. Exclure les âges et durées"},
-            chunk_size=256,
-            chunk_overlap=64,
-            batch_size=1,
             include_confidence=True,
             include_spans=True,
             overlap_policy="allow",)
@@ -70,16 +68,18 @@ for doc in os.listdir(path):
                         xml = ET.tostring(balise, encoding="unicode") ##permet de transformer les balises elementTree en string manipulables
                         positions.append((entité["start"], entité["end"], xml))# Source - https://stackoverflow.com/a/6304835  
                         
+            texte_annoté = ""
+            limite = len(texte)
             for start, end, xml in sorted(positions, reverse=True):
-                balise = ET.fromstring(xml)
-                ouverture = f"<{balise.tag}>"
-                fermeture = f"</{balise.tag}>"
-                texte_annoté = texte_annoté[:end] + fermeture + texte_annoté[end:]
-                texte_annoté = texte_annoté[:start] + ouverture + texte_annoté[start:]
-                print(texte_annoté)
+                if 0 <= start < end <= limite:
+                    texte_annoté = xml + escape(texte[end:limite]) + texte_annoté
+                    limite = start
+            texte_annoté = escape(texte[:limite]) + texte_annoté
+            ET.fromstring("<u>" + texte_annoté + "</u>")
                 
             df.loc[mots.index, "annoté"] = texte_annoté.split(" ")
-            texte_xmlisé.append(texte_annoté)
+            locuteur = comptage_phrase["who"].iloc[0]
+            texte_xmlisé.append(f"{locuteur} : {texte_annoté}")
 
         # soretie du document
         gliner_brute = os.path.join(sortie, doc.replace(".tsv", "_NER.txt"))
