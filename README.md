@@ -52,8 +52,10 @@ Les colonnes sont les suivantes; ==> exemples
 - [x] Traitement de l'ensemble des documents en une seule fois
 - [x] code test en txt transformé pour que le xml se change en .tsv
 - [x] Rajout des informations grammaticales et date
-- [ ] Structuration avec pandas
-- [ ] Application d'un tsv avec GLINER
+- [x] Structuration avec pandas
+- [x] Application d'un tsv avec GLINER
+- [x] application du fine-tuning avec gliner
+- [x] implémentation de Presido (partielle et limitée pour l'instant, à explorer)
 - [ ] prévoir le code inverse vers une réxmlisation
 - ==> Remise des balises d'entités nommées : abandonné, les balises ne sont pas assez bien annotées
 
