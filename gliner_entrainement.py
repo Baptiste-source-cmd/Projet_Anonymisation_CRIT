@@ -4,7 +4,7 @@ from gliner2.training.data import InputExample, TrainingDataset
 from gliner2.training.trainer import ExtractorTrainer, TrainingConfig
 import os
 
-path = "E:/CEM/CORPUS-CEM-TXM/maraton" 
+path = r"E:\CEM/CORPUS-CEM-TXM\maraton" 
 
 #reprendre les descripteurs de ton script initial
 descriptions = {"personne": "Références à des personnes physiques, nommées ou non : prénoms, noms de famille, surnoms, pseudonymes, pronoms personnels (je, tu, il, elle, lui), termes de parenté (mon frère, son père), désignations individuelles ou collectives de personnes (ses étudiants, des femmes, mon chéri). Inclure les expressions qui désignent une personne même sans nom propre.",
@@ -58,23 +58,21 @@ for doc in os.listdir(path):
                             if cat not in entites: #pour toute balise qui n'est pas dans entités
                                 entites[cat] = [] #crée une liste pour cette catégorie
                                 
-                            #enregistrement de l'entité et de ses positions #Source : https://github.com/fastino-ai/GLiNER2/blob/main/tutorial/8-train_data.md
                             if texte[debut:]:
                                 entites[cat].append(texte[debut:])
-                        texte += element.tail or "" #ajoute le texte après la balise fermante
+                        texte += element.tail or "" #ajoute le texte après la balise fermante2
 
-                #création d'un exemple GLiNER2 avec les annotations manuelles #Source : https://github.com/fastino-ai/GLiNER2/blob/main/tutorial/9-training.md
                 exemples.append(InputExample(text=texte, entities=entites, entity_descriptions=descriptions))
 
-#vérification et séparation du corpus #Source : https://github.com/fastino-ai/GLiNER2/blob/main/tutorial/9-training.md
+#vérification et séparation du corpus
 dataset = TrainingDataset(exemples)
 dataset.validate(raise_on_error=True)
 dataset.print_stats()
 train, validation, test = dataset.split(train_ratio=0.8, val_ratio=0.1, test_ratio=0.1, shuffle=True, seed=42)
-test.save("test.jsonl") #pour la comparaison F1
+test.save(r"E:\CEM\CORPUS-CEM-TXM\test.jsonl") #pour la comparaison F1
 
-#fine-tuning du modèle https://github.com/fastino-ai/GLiNER2/blob/main/README.md https://github.com/fastino-ai/GLiNER2/blob/main/tutorial/9-training.md
-model = AutoExtractor.from_pretrained("fastino/gliner2.5-base-v1")
+#fine-tuning du modèle
+model = AutoExtractor.from_pretrained("fastino/gliner2.5-multi-v1")
 processor = model.processor ## https://github.com/fastino-ai/GLiNER2/blob/main/tutorial/9-training.md
 for numero, exemple in enumerate(exemples):
     bad = processor.find_unalignable_entities(exemple.text, exemple.entities)
@@ -82,6 +80,10 @@ for numero, exemple in enumerate(exemples):
         print(f"Exemple {numero} : {exemple.text}")
         print(f"Entités problématiques : {bad}")
         raise SystemExit
-config = TrainingConfig(output_dir="./modele_finetune", num_epochs=3, batch_size=2, num_workers=0, pin_memory=False)
+config = TrainingConfig(output_dir=r"E:\CEM\CORPUS-CEM-TXM\modele_finetune", num_epochs=3, batch_size=2, num_workers=0, pin_memory=False)
 trainer = ExtractorTrainer(model, config)
+
+# Charger les poids du dernier checkpoint sauvegardé
+trainer.load_checkpoint(r"E:\CEM\CORPUS-CEM-TXM\modele_finetune_copy\checkpoint-1500")
+# Continuer l'entraînement
 trainer.train(train_data=train, eval_data=validation)
