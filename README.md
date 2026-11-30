@@ -11,7 +11,7 @@ outils développés dans le cadre du projet CRIT
 * .txt
 * à changer éventuellement : envoyer les données dans un sous-dossier inscrit dans le gitignore.
 
-## Outils/librairies 
+## Outils/librairies/collaboration 
 https://docs.python.org/3/library/xml.etree.elementtree.html <== Document ElementTree
 
 https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html <== Documentation Pandas
@@ -21,6 +21,10 @@ https://github.com/urchade/GLiNER <== Github GLINER
 ElementTree ; permet la lecture et le parcours des documents XML à travers l'itération des balises
 TSV : l'export des données en TXT rendait l'utilisation de pandas plus difficile, et il fallait une gestion des noms de colonnes pour GLINER
 pandas et GLINER : envisagés comme second outils pour la détection des entité nommées des documents
+
+### [Fatemeh-Ghezelbash](https://github.com/fatemeh-ghezelbash)
+
+Développement d'un script de classification par dangerosité : [CRIT-classification-corpus](https://github.com/fatemeh-ghezelbash/CRIT-classification-corpus). ==> Il s'agit d'un script qui permet de parcourir les documents sur un certain nombre de critères et de savoir si un document est plus ou moins risque et nécessite plus ou moins d'attention pour l'anonymisation : voir le readme concerné 
 
 ## Utilisation du script
 
