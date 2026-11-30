@@ -6,7 +6,8 @@ Ce projet contient plusieurs travaux :
 * outil d'entrainement de modèle
 * Outil de classification réalisé par : [Fatemeh-Ghezelbash](https://github.com/fatemeh-ghezelbash)
 
-Développement d'un script de classification par dangerosité : [CRIT-classification-corpus](https://github.com/fatemeh-ghezelbash/CRIT-classification-corpus). ==> Il s'agit d'un script qui permet de parcourir les documents sur un certain nombre de critères et de savoir si un document est plus ou moins risque et nécessite plus ou moins d'attention pour l'anonymisation : voir le readme concerné 
+Développement d'un script de classification par dangerosité : [CRIT-classification-corpus](https://github.com/fatemeh-ghezelbash/CRIT-classification-corpus).
+Il s'agit d'un script qui permet de parcourir les documents sur un certain nombre de critères et de savoir si un document est plus ou moins risque et nécessite plus ou moins d'attention pour l'anonymisation : voir le readme concerné 
 
 ## Objectif
 -Extraire et normaliser un corpus ici de type XML au format TEI/TXM : retirer les annotations XML pour préparer les données à anonymiser et les exploiter dans un NER (reconnaissance d'entité nommée) et/ou du machine learning
